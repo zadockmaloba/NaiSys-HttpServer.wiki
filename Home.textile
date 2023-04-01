@@ -1,0 +1,84 @@
+<h1>Welcome to the NaiSys-HttpServer wiki!</h1>
+
+This is a simple web server aiming to be light and versatile. 
+It is powered by a custom scripting language - ServerLang.
+
+Below is a sample script written in ServerLang:
+
+<pre><code>
+
+//NAISYS SERVERLANG
+
+Core::Println("Running on MacOS");
+
+Core::Println($RUNTIME_HTTP_BODY);
+
+def test_func() : I16 {
+    Core::Println("Hello from third func.");
+    return:= 24;
+};
+
+var test_string: String = test_func();
+
+Core::Println($test_string);
+
+@/home {
+    $Header = "text/html";
+    $Body = "<h1>Serverlang</h1>";
+
+    Core::Println("Home path");
+};
+
+@/* {
+    var resp = Core::FileRead("/Users/zadock/Downloads/wallpaperflare.com_wallpaper-2.jpg");
+
+    struct conn = {
+        "db_type":"QPSQL",
+        "db_name":"postgres",
+        "db_user":"postgres",
+        "db_password":"postgres",
+        "db_host":"localhost",
+        "db_port":5432
+    };
+
+    var dbh_1 = Core::Db::Open($conn);
+
+    var mdl = Core::Db::Exec($dbh_1, "SELECT name FROM sqlite_schema");
+
+    Core::Db::Close($dbh_1);
+
+    $Header = "application/json";
+    $Body = $mdl;
+};
+
+
+</code></pre>
+
+The server can be configured using a json file which is automatically created in <strong>$HOME/.naisys/NaiSys-HttpServer-%ver%/appconfig.json</strong>
+The server multiple sites - they can be set to listen on different ports through the config file.
+Below is a sample of the config file:
+
+<pre><code>
+{
+    "App-Name": "Default",
+    "Enabled-Sites": [
+        {
+            "Address": "localhost",
+            "Entry-Script": "default.nsl",
+            "Name": "default-site",
+            "Port": 1234,
+            "Site-Dir": "/Users/zadock/.naisys/NaiSys-HttpServer_v0.1.0/",
+            "Ssl": false,
+            "Ssl-Cert": "",
+            "Ssl-Key": ""
+        }
+    ],
+    "Template-Dir": "templates"
+}
+</code></pre>
+
+Currently the server only supports HTTP/1.1 but work is in progress to add support for HTTP/2.0
+
+There project targets to be cross-platform but currently compiles successfully in:
+* Linux - x64
+* MacOS - Intel
