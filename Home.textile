@@ -54,6 +54,10 @@ Core::Println($test_string);
 
 </code></pre>
 
+The /* path is the default path that all unmapped paths will be routed to.
+
+!https://user-images.githubusercontent.com/55388270/229293790-ab977beb-ab7a-4c47-a8e6-c96e7334d5a8.jpeg!
+
 The server can be configured using a json file which is automatically created in <strong>$HOME/.naisys/NaiSys-HttpServer-%ver%/appconfig.json</strong>
 The server multiple sites - they can be set to listen on different ports through the config file.
 Below is a sample of the config file:
