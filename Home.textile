@@ -82,3 +82,21 @@ Currently the server only supports HTTP/1.1 but work is in progress to add suppo
 There project targets to be cross-platform but currently compiles successfully in:
 * Linux - x64
 * MacOS - Intel
+
+<h2>Building:</h2>
+Make sure you have the qt6 library:
+# Ubuntu 
+<pre><code>sudo apt install qt6-base-dev</code></pre>
+# Arch
+<pre><code>sudo pacman -S qt6-base</code></pre>
+# OSX
+<pre><code>brew install qt</code></pre>
+
+Clone the repo, and cd to the source dir
+<pre><code>
+git submodule update --init --recursive
+mkdir build/
+cd build/
+cmake ../ .
+make
+</code></pre>
