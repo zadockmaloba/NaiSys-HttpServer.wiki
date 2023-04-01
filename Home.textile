@@ -43,7 +43,7 @@ Core::Println($test_string);
 
     var dbh_1 = Core::Db::Open($conn);
 
-    var mdl = Core::Db::Exec($dbh_1, "SELECT name FROM sqlite_schema");
+    var mdl = Core::Db::Exec($dbh_1, "SELECT * FROM information_schema.tables");
 
     Core::Db::Close($dbh_1);
 
