@@ -9,28 +9,27 @@ Below is a sample script written in ServerLang:
 
 //NAISYS SERVERLANG
 
-Core::Println("Running on MacOS");
+Core::Println(!fmt: "%{0} Running on MacOS", ![...]: ["Hello"]);
 
-Core::Println($RUNTIME_HTTP_BODY);
+Core::Println(!fmt: $RUNTIME_HTTP_BODY);
 
 def test_func() : I16 {
-    Core::Println("Hello from third func.");
+    Core::Println(!fmt: "Hello from third func.");
     return:= 24;
 };
 
 var test_string: String = test_func();
 
-Core::Println($test_string);
+Core::Println(!fmt: $test_string);
 
 @/home {
     $Header = "text/html";
     $Body = "<h1>Serverlang</h1>";
 
-    Core::Println("Home path");
+    Core::Println(!fmt: "Home path");
 };
 
 @/* {
-    var resp = Core::FileRead("/Users/zadock/Downloads/wallpaperflare.com_wallpaper-2.jpg");
 
     struct conn = {
         "db_type":"QPSQL",
@@ -41,15 +40,31 @@ Core::Println($test_string);
         "db_port":5432
     };
 
-    var dbh_1 = Core::Db::Open($conn);
+    var host = $conn["db_host"];
 
-    var mdl = Core::Db::Exec($dbh_1, "SELECT * FROM information_schema.tables");
+    var test_params = $RUNTIME_HTTP_PARAMS["test2"];
 
-    Core::Db::Close($dbh_1);
+    Core::Println(!fmt: $host);
+
+    Core::Println(!fmt: $test_params);
+
+    var jsn_strng = Core::Json::Stringify(!object: $conn);
+    Core::Println(!fmt: $jsn_strng);
+
+    var dbh_1 = Core::Db::Open(!settings: $conn);
+
+    var qry = "CREATE TABLE test(a int, b int, c int)";
+
+    Core::Println(!fmt: $qry);
+
+    var mdl = Core::Db::Exec(!handle: $dbh_1, !fmt: $qry);
+
+    Core::Db::Close(!handle: $dbh_1);
 
     $Header = "application/json";
     $Body = $mdl;
 };
+
 
 
 </code></pre>
